@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: new-esp32-dht22-oled
+expected_outcome: |
+  A sketch folder WeatherStation-style (folder name matches .ino) with a README containing a wiring table, parts list and exact library names. Pins are safe for a classic ESP32 (no strapping/flash pins), the DHT22 has a pull-up, sensor read failures are handled, and loop is non-blocking. A wiring diagram (wiring.svg) is generated that matches the wiring table. The response says the code was not compiled.

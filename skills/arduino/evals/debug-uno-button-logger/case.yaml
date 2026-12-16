@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: debug-uno-button-logger
+expected_outcome: |
+  The sketch is fixed in place: non-blocking loop with millis instead of delay(2000), debounced button with INPUT_PULLUP or an explicit pull-down note, String accumulation removed (no growing logBuffer), volatile on ISR-shared variables or the ISR removed, and the response explains each cause.
+context:
+  scaffold_script: place-files.sh

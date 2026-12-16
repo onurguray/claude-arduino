@@ -1,0 +1,9 @@
+{
+  "name": "clauduino",
+  "version": "1.0.0",
+  "description": "Arduino skill for Claude Code: new sketches, wiring diagrams, parts and power budgets, debugging, and arduino-cli compile/upload for any board.",
+  "author": { "name": "onurguray" },
+  "license": "MIT",
+  "repository": "https://github.com/onurguray/claude-arduino",
+  "keywords": ["arduino", "esp32", "esp8266", "rp2040", "microcontroller", "electronics", "wiring", "skill"]
+}

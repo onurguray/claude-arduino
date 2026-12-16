@@ -1,0 +1,41 @@
+{
+  "title": "RobotArm: Nano + 3x SG90 + 60x WS2812B (separate 5 V supply)",
+  "board": {"name": "Arduino Nano (powered by USB)", "pins": ["GND", "D6", "D9", "D10", "D11"]},
+  "parts": [
+    {"id": "psu", "name": "5 V 6-8 A regulated supply", "pins": ["+5V", "GND"], "note": "Powers servos and LED strip only. Its +5V does NOT go to the Nano while USB is plugged in."},
+    {"id": "fuse", "name": "Inline fuse 7.5 A (optional)", "pins": ["A", "B"]},
+    {"id": "c1", "name": "1000 uF 10 V electrolytic (strip)", "pins": ["+", "-"]},
+    {"id": "c2", "name": "470-1000 uF 10 V electrolytic (servos)", "pins": ["+", "-"]},
+    {"id": "r1", "name": "330 ohm resistor (strip data)", "pins": ["A", "B"]},
+    {"id": "strip", "name": "WS2812B strip, 60 LEDs", "pins": ["5V", "DIN", "GND"], "note": "Feed power at the DIN end; optionally also at the far end with the same wires."},
+    {"id": "s1", "name": "SG90 servo 1 (base)", "pins": ["V+ (red)", "SIG (orange)", "GND (brown)"]},
+    {"id": "s2", "name": "SG90 servo 2 (shoulder)", "pins": ["V+ (red)", "SIG (orange)", "GND (brown)"]},
+    {"id": "s3", "name": "SG90 servo 3 (gripper)", "pins": ["V+ (red)", "SIG (orange)", "GND (brown)"]}
+  ],
+  "connections": [
+    {"from": "psu.+5V", "to": "fuse.A", "type": "power", "note": "18 AWG (or thicker) wire"},
+    {"from": "fuse.B", "to": "strip.5V", "type": "power", "note": "18 AWG to strip input"},
+    {"from": "psu.GND", "to": "strip.GND", "note": "18 AWG to strip input"},
+    {"from": "c1.+", "to": "strip.5V", "type": "power", "note": "cap right at strip input, mind polarity"},
+    {"from": "c1.-", "to": "strip.GND"},
+    {"from": "fuse.B", "to": "s1.V+ (red)", "type": "power", "note": "servo power rail"},
+    {"from": "fuse.B", "to": "s2.V+ (red)", "type": "power", "note": "servo power rail"},
+    {"from": "fuse.B", "to": "s3.V+ (red)", "type": "power", "note": "servo power rail"},
+    {"from": "psu.GND", "to": "s1.GND (brown)"},
+    {"from": "psu.GND", "to": "s2.GND (brown)"},
+    {"from": "psu.GND", "to": "s3.GND (brown)"},
+    {"from": "c2.+", "to": "s1.V+ (red)", "type": "power", "note": "cap across servo rail"},
+    {"from": "c2.-", "to": "s1.GND (brown)"},
+    {"from": "psu.GND", "to": "board.GND", "note": "COMMON GROUND - required"},
+    {"from": "board.D6", "to": "r1.A", "type": "signal"},
+    {"from": "r1.B", "to": "strip.DIN", "type": "signal", "note": "resistor close to the strip"},
+    {"from": "board.D9", "to": "s1.SIG (orange)"},
+    {"from": "board.D10", "to": "s2.SIG (orange)"},
+    {"from": "board.D11", "to": "s3.SIG (orange)"}
+  ],
+  "notes": [
+    "Do not power servos or the strip from the Nano 5V pin: worst case is about 5.8 A, USB gives about 0.5 A.",
+    "Nano on USB: connect only GND between Nano and supply. Standalone (no USB): you may also feed supply +5V into the Nano 5V pin.",
+    "Servo library disables PWM on D9/D10 - fine here, nothing else needs PWM."
+  ]
+}

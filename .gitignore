@@ -1,0 +1,5 @@
+# Eval run outputs (large, local only)
+*-workspace/
+__pycache__/
+*.pyc
+dist/

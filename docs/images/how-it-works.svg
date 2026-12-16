@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="822" height="150" viewBox="0 0 822 150" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="100%" height="100%" fill="white"/>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#888"/></marker></defs>
+<rect x="20" y="26" width="170" height="96" rx="10" fill="#eef2f7" stroke="#4a5a70" stroke-width="2"/>
+<text x="105.0" y="56" text-anchor="middle" font-size="15" font-weight="bold" fill="#222">Your request</text>
+<text x="105.0" y="82" text-anchor="middle" font-size="12" fill="#444">“ESP32 + DHT22 + OLED</text>
+<text x="105.0" y="100" text-anchor="middle" font-size="12" fill="#444">weather station”</text>
+<line x1="194" y1="74.0" x2="218" y2="74.0" stroke="#888" stroke-width="2" marker-end="url(#a)"/>
+<rect x="224" y="26" width="170" height="96" rx="10" fill="#e8f0fb" stroke="#2b5797" stroke-width="2"/>
+<text x="309.0" y="56" text-anchor="middle" font-size="15" font-weight="bold" fill="#222">1. Board check</text>
+<text x="309.0" y="82" text-anchor="middle" font-size="12" fill="#444">voltage, RAM, pins to</text>
+<text x="309.0" y="100" text-anchor="middle" font-size="12" fill="#444">avoid, from boards.md</text>
+<line x1="398" y1="74.0" x2="422" y2="74.0" stroke="#888" stroke-width="2" marker-end="url(#a)"/>
+<rect x="428" y="26" width="170" height="96" rx="10" fill="#e8f0fb" stroke="#2b5797" stroke-width="2"/>
+<text x="513.0" y="56" text-anchor="middle" font-size="15" font-weight="bold" fill="#222">2. The task</text>
+<text x="513.0" y="82" text-anchor="middle" font-size="12" fill="#444">new sketch · wiring</text>
+<text x="513.0" y="100" text-anchor="middle" font-size="12" fill="#444">debug · compile/upload</text>
+<line x1="602" y1="74.0" x2="626" y2="74.0" stroke="#888" stroke-width="2" marker-end="url(#a)"/>
+<rect x="632" y="26" width="170" height="96" rx="10" fill="#e9f5ee" stroke="#2b7a4b" stroke-width="2"/>
+<text x="717.0" y="56" text-anchor="middle" font-size="15" font-weight="bold" fill="#222">3. Hand-over</text>
+<text x="717.0" y="82" text-anchor="middle" font-size="12" fill="#444">Project/Project.ino</text>
+<text x="717.0" y="100" text-anchor="middle" font-size="12" fill="#444">README.md + wiring.svg</text>
+</svg>

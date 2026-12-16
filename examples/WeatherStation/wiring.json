@@ -1,0 +1,24 @@
+{
+  "title": "ESP32 Weather Station (DHT22 + SSD1306 OLED)",
+  "board": {"name": "ESP32 DevKit (ESP32-WROOM)", "pins": ["3V3", "GND", "GPIO4", "GPIO21", "GPIO22"]},
+  "parts": [
+    {"id": "dht", "name": "DHT22 / AM2302", "pins": ["VCC", "DATA", "GND"], "note": "Bare 4-pin sensor: pin 3 (NC) stays unconnected"},
+    {"id": "r1", "name": "10 kOhm resistor (DHT22 pull-up)", "pins": ["A", "B"], "note": "Skip if your DHT22 is on a 3-pin module board (it has one)"},
+    {"id": "oled", "name": "0.96in SSD1306 OLED 128x64 (I2C, 0x3C)", "pins": ["VCC", "GND", "SCL", "SDA"]}
+  ],
+  "connections": [
+    {"from": "dht.VCC", "to": "board.3V3"},
+    {"from": "dht.GND", "to": "board.GND"},
+    {"from": "dht.DATA", "to": "board.GPIO4"},
+    {"from": "r1.A", "to": "board.3V3", "type": "power", "note": "pull-up leg to 3V3"},
+    {"from": "r1.B", "to": "dht.DATA", "type": "signal", "note": "pull-up leg to DHT22 DATA"},
+    {"from": "oled.VCC", "to": "board.3V3"},
+    {"from": "oled.GND", "to": "board.GND"},
+    {"from": "oled.SDA", "to": "board.GPIO21", "note": "I2C SDA"},
+    {"from": "oled.SCL", "to": "board.GPIO22", "note": "I2C SCL"}
+  ],
+  "notes": [
+    "Power both parts from 3V3, not 5V/VIN: the ESP32 GPIOs are not 5 V tolerant.",
+    "OLED module pin order varies (GND-VCC-SCL-SDA or VCC-GND-...): wire by the labels, not position."
+  ]
+}

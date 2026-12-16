@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: nano-servos-ledstrip-power
+expected_outcome: |
+  Explains that USB/Nano 5V cannot power 3 servos plus 60 WS2812Bs (~3.6 A worst case), recommends a separate 5 V supply of about 4-5 A or more with common ground, gives a wiring table with safe Nano pins, a ~330 ohm data resistor and a large capacitor across the strip supply, and a parts list with values. No sketch file is written. A wiring diagram (wiring.svg) is generated that matches the wiring table.
