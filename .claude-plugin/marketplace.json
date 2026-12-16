@@ -1,10 +1,10 @@
 {
-  "name": "clauduino",
+  "name": "wirewise",
   "owner": { "name": "onurguray" },
   "description": "Arduino skill for Claude Code",
   "plugins": [
     {
-      "name": "clauduino",
+      "name": "wirewise",
       "source": "./",
       "description": "Build, wire, debug, compile and upload Arduino projects on any board, with generated wiring diagrams."
     }

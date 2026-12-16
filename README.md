@@ -1,6 +1,6 @@
-# clauduino: an Arduino skill for Claude Code
+# wirewise: an Arduino skill for Claude Code
 
-**clauduino** is an open-source [Claude Code](https://claude.com/claude-code) skill that helps Claude build Arduino projects end to end. Describe what you want to make and you get:
+**wirewise** is an open-source [Claude Code](https://claude.com/claude-code) skill that helps Claude build Arduino projects end to end. Describe what you want to make and you get:
 
 - a sketch that opens in the Arduino IDE
 - a wiring diagram drawn from the same data as the wiring table, so the two can't disagree
@@ -110,27 +110,27 @@ See [`examples/TempLoggerFix/`](examples/TempLoggerFix/): the [original sketch](
 In Claude Code, run:
 
 ```text
-/plugin install clauduino --marketplace onurguray/claude-arduino
+/plugin install wirewise --marketplace onurguray/claude-arduino
 ```
 
 On Claude Code versions before 2.1.275, add the marketplace first, then install:
 
 ```text
 /plugin marketplace add onurguray/claude-arduino
-/plugin install clauduino@clauduino
+/plugin install wirewise@wirewise
 ```
 
 From a terminal instead:
 
 ```bash
 claude plugin marketplace add onurguray/claude-arduino
-claude plugin install clauduino@clauduino --scope user
+claude plugin install wirewise@wirewise --scope user
 ```
 
 You don't need to restart. If the skill doesn't show up straight away, run `/reload-plugins`. To get updates later:
 
 ```bash
-claude plugin update clauduino@clauduino
+claude plugin update wirewise@wirewise
 ```
 
 ### Option 2: Copy the skill folder
@@ -138,17 +138,17 @@ claude plugin update clauduino@clauduino
 Clone the repo and copy `skills/arduino` into your personal skills folder, so it's available in every project:
 
 ```bash
-git clone https://github.com/onurguray/claude-arduino.git clauduino
+git clone https://github.com/onurguray/claude-arduino.git
 mkdir -p ~/.claude/skills
-cp -r clauduino/skills/arduino ~/.claude/skills/
+cp -r claude-arduino/skills/arduino ~/.claude/skills/
 ```
 
 On Windows (PowerShell):
 
 ```powershell
-git clone https://github.com/onurguray/claude-arduino.git clauduino
+git clone https://github.com/onurguray/claude-arduino.git
 New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
-Copy-Item -Recurse clauduino\skills\arduino "$HOME\.claude\skills\"
+Copy-Item -Recurse claude-arduino\skills\arduino "$HOME\.claude\skills\"
 ```
 
 To make the skill available in one project only, copy the folder to `.claude/skills/arduino/` inside that project instead. Claude Code notices new skills during a session. If it doesn't, run `/reload-skills`.
@@ -161,7 +161,7 @@ To build the ZIP yourself, zip the `skills/arduino` folder so that `arduino/` is
 
 ### Checking it works
 
-Ask something like *"How do I wire a DHT22 to an ESP32?"* and Claude should use the skill. As a plugin, you can also call it directly with `/clauduino:arduino`.
+Ask something like *"How do I wire a DHT22 to an ESP32?"* and Claude should use the skill. As a plugin, you can also call it directly with `/wirewise:arduino`.
 
 ### Requirements
 
@@ -285,7 +285,7 @@ The test cases are in [`skills/arduino/evals/`](skills/arduino/evals/), one fold
 ## Repository layout
 
 ```
-clauduino/
+claude-arduino/
 ├── .claude-plugin/            ← plugin.json + marketplace.json (makes the repo installable)
 ├── skills/arduino/            ← the skill itself
 │   ├── SKILL.md               ← main instructions (loaded when the skill triggers)

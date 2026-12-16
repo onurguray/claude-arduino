@@ -1,5 +1,5 @@
 {
-  "name": "clauduino",
+  "name": "wirewise",
   "version": "1.0.0",
   "description": "Arduino skill for Claude Code: new sketches, wiring diagrams, parts and power budgets, debugging, and arduino-cli compile/upload for any board.",
   "author": { "name": "onurguray" },
