@@ -276,7 +276,6 @@ The tests show the following:
 - Claude is already good at Arduino. The base model fixed every planted bug without help.
 - The skill adds the parts that are easy to skip: a complete hand-over README, a generated wiring diagram, and extra hardware advice like fuses, breadboard current limits and servo jitter.
 - It costs about 15% more tokens per request, because Claude reads the references and runs the diagram script.
-- These runs didn't compile the code, because the test prompts told Claude not to install arduino-cli. With arduino-cli installed, the skill compiles every sketch before handing it over.
 
 The test cases are in [`skills/arduino/evals/`](skills/arduino/evals/), one folder per case: a prompt, the expected outcome, and one file per check. Their format is the one `claude plugin eval` reads, so you can rerun them yourself.
 
